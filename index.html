@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shehzad Computer Shop — Computer Operator &amp; Repairing Center</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .glass-card { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 shadow-xl border border-slate-700 flex items-center gap-3">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+    <span id="toast-msg" class="text-sm font-medium"></span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 glass-card">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="cpu" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="font-bold text-base tracking-tight block">Shehzad Computer Shop</span>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400 block" data-i18n="brandSub">Operator &amp; Repair Center</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#services" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-i18n="navServices">Services</a>
+        <a href="#estimator" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-i18n="navEstimator">Cost Estimator</a>
+        <a href="#tracker" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-i18n="navTracker">Track Status</a>
+        <a href="#faq" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-i18n="navFaq">FAQ</a>
+        <a href="#contact" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="lang-toggle" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          EN / Roman
+        </button>
+        <button id="theme-toggle" type="button" aria-label="Toggle Dark Mode" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+        <button id="open-booking-nav" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition-colors">
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          <span data-i18n="bookBtn">Book Service</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Open Menu" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-2">
+      <a href="#services" class="mobile-nav-link block py-2 text-sm font-medium hover:text-blue-600" data-i18n="navServices">Services</a>
+      <a href="#estimator" class="mobile-nav-link block py-2 text-sm font-medium hover:text-blue-600" data-i18n="navEstimator">Cost Estimator</a>
+      <a href="#tracker" class="mobile-nav-link block py-2 text-sm font-medium hover:text-blue-600" data-i18n="navTracker">Track Status</a>
+      <a href="#faq" class="mobile-nav-link block py-2 text-sm font-medium hover:text-blue-600" data-i18n="navFaq">FAQ</a>
+      <a href="#contact" class="mobile-nav-link block py-2 text-sm font-medium hover:text-blue-600" data-i18n="navContact">Contact</a>
+      <button id="open-booking-mobile" type="button" class="w-full mt-2 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold" data-i18n="bookBtn">Book Service</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-blue-50/70 to-slate-50 dark:from-slate-900 dark:to-slate-950 py-12 sm:py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 text-xs font-semibold border border-blue-200 dark:border-blue-800">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span data-i18n="heroBadge">Same-Day Repair &amp; Certified Computer Operator</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight" data-i18n="heroTitle">
+            Complete Computer Repairing &amp; Professional Operator Services
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="heroDesc">
+            From laptop motherboard fixes, SSD upgrades, and Windows installation to fast English/Urdu typing, Excel data entry, CV design, and online form submissions — all under one roof.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button id="open-booking-hero" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md shadow-blue-600/20 transition-all">
+              <i data-lucide="wrench" class="w-4 h-4"></i>
+              <span data-i18n="heroCta1">Book Repair / Operator</span>
+            </button>
+            <a href="#estimator" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-semibold transition-all">
+              <i data-lucide="calculator" class="w-4 h-4 text-blue-600"></i>
+              <span data-i18n="heroCta2">Check Estimated Price</span>
+            </a>
+          </div>
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div>
+              <p class="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400">2,500+</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="stat1">PCs &amp; Laptops Fixed</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400">100%</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="stat2">Data Privacy</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400">30 Days</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="stat3">Service Warranty</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 p-6 sm:p-8 text-white">
+            <div class="grid grid-cols-2 gap-4 mb-6">
+              <div class="rounded-xl bg-white/10 backdrop-blur border border-white/10 p-4 space-y-2">
+                <div class="w-10 h-10 rounded-lg bg-blue-500/20 text-blue-300 flex items-center justify-center">
+                  <i data-lucide="laptop" class="w-5 h-5"></i>
+                </div>
+                <p class="font-bold text-sm">Hardware Lab</p>
+                <p class="text-xs text-slate-300">Motherboard, SSD, RAM, Screen &amp; Power Fixes</p>
+              </div>
+              <div class="rounded-xl bg-white/10 backdrop-blur border border-white/10 p-4 space-y-2">
+                <div class="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
+                  <i data-lucide="file-text" class="w-5 h-5"></i>
+                </div>
+                <p class="font-bold text-sm">Operator Desk</p>
+                <p class="text-xs text-slate-300">English/Urdu Typing, Excel, CV &amp; Online Forms</p>
+              </div>
+              <div class="rounded-xl bg-white/10 backdrop-blur border border-white/10 p-4 space-y-2">
+                <div class="w-10 h-10 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center">
+                  <i data-lucide="monitor" class="w-5 h-5"></i>
+                </div>
+                <p class="font-bold text-sm">Windows &amp; Drivers</p>
+                <p class="text-xs text-slate-300">Windows 10/11, MS Office &amp; Data Recovery</p>
+              </div>
+              <div class="rounded-xl bg-white/10 backdrop-blur border border-white/10 p-4 space-y-2">
+                <div class="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center">
+                  <i data-lucide="printer" class="w-5 h-5"></i>
+                </div>
+                <p class="font-bold text-sm">Print &amp; Scan</p>
+                <p class="text-xs text-slate-300">Laser Printing, Color Scanning &amp; Wi-Fi Setup</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/15">
+              <div class="flex items-center gap-2.5">
+                <span class="p-2 rounded-lg bg-blue-600"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
+                <div>
+                  <p class="text-xs text-slate-300" data-i18n="heroImgLabel">Free Initial Checkup</p>
+                  <p class="text-sm font-semibold" data-i18n="heroImgTitle">Proprietor: Ahsan Shehzad</p>
+                </div>
+              </div>
+              <a href="#tracker" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition-colors" data-i18n="trackChip">
+                Track Ticket &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two Core Pillars -->
+    <section class="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+              <i data-lucide="cpu" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 block" data-i18n="pillar1Tag">Hardware &amp; Chip-Level</span>
+            <h2 class="text-xl font-bold" data-i18n="pillar1Title">Computer &amp; Laptop Repairing</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300" data-i18n="pillar1Desc">
+              Motherboard troubleshooting, screen &amp; keyboard replacement, SSD/RAM upgrades, thermal paste cleaning, power supply fixes, and printer maintenance.
+            </p>
+          </div>
+          <button type="button" onclick="filterByCategory('repair')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+            <span data-i18n="pillar1Btn">Explore Repair Services</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <i data-lucide="keyboard" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block" data-i18n="pillar2Tag">Office &amp; Digital Desk</span>
+            <h2 class="text-xl font-bold" data-i18n="pillar2Title">Computer Operator &amp; Documentation</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300" data-i18n="pillar2Desc">
+              Fast English &amp; Urdu typing, MS Word formatting, Excel sheets &amp; billing, CV/Resume making, online job/university form filling, scanning, and laser printing.
+            </p>
+          </div>
+          <button type="button" onclick="filterByCategory('operator')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+            <span data-i18n="pillar2Btn">Explore Operator Services</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Catalog -->
+    <section id="services" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="servicesHeading">Our Services &amp; Starting Rates</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1" data-i18n="servicesSub">Choose a category or search for any computer repair, software, or operator task.</p>
+        </div>
+        <div class="relative w-full md:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="service-search" type="text" placeholder="Search service (e.g. SSD, CV, Windows)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+      </div>
+
+      <div id="category-tabs" class="flex flex-wrap gap-2 mb-8">
+        <button type="button" data-cat="all" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white transition-colors" data-i18n="catAll">All Services</button>
+        <button type="button" data-cat="repair" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-colors" data-i18n="catRepair">Computer Repairing</button>
+        <button type="button" data-cat="operator" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-colors" data-i18n="catOperator">Computer Operator</button>
+        <button type="button" data-cat="software" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-colors" data-i18n="catSoftware">Software &amp; Networking</button>
+      </div>
+
+      <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="services-empty" class="hidden text-center py-12 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+        <p class="text-slate-500 dark:text-slate-400 text-sm">No matching service found. Try another keyword or book a custom request.</p>
+      </div>
+    </section>
+
+    <!-- Interactive Cost Estimator -->
+    <section id="estimator" class="py-12 bg-slate-100/80 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="estHeading">Instant Cost Estimator</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1" data-i18n="estSub">Get a transparent price estimate before visiting or booking.</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 space-y-5">
+            <div>
+              <label for="est-category" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="estCatLabel">1. Service Category</label>
+              <select id="est-category" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="repair">Computer &amp; Laptop Repairing</option>
+                <option value="operator">Computer Operator &amp; Typing</option>
+                <option value="software">Software, Windows &amp; Networking</option>
+              </select>
+            </div>
+            <div>
+              <label for="est-task" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="estTaskLabel">2. Select Specific Work</label>
+              <select id="est-task" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="est-scale" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="estScaleLabel">3. Device / Volume</label>
+                <select id="est-scale" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="1">Standard / Single Item</option>
+                  <option value="1.3">Laptop / Medium Volume (+30%)</option>
+                  <option value="1.7">Complex / Bulk Pages (+70%)</option>
+                </select>
+              </div>
+              <div class="flex items-end">
+                <label class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <span class="text-sm font-medium" data-i18n="estUrgent">Urgent Same-Day</span>
+                  <input id="est-urgent" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-6 space-y-4 shadow-lg">
+            <div class="flex items-center justify-between text-xs uppercase tracking-wider text-blue-100 font-semibold">
+              <span data-i18n="estResultTitle">Estimated Charges</span>
+              <i data-lucide="receipt" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p id="est-price" class="text-3xl sm:text-4xl font-extrabold tracking-tight">Rs. 1,500</p>
+              <p class="text-xs text-blue-100 mt-1">Parts cost (if needed) quoted after free checkup.</p>
+            </div>
+            <div class="pt-3 border-t border-white/20 flex items-center justify-between text-sm">
+              <span class="text-blue-100" data-i18n="estTimeLabel">Turnaround:</span>
+              <span id="est-time" class="font-semibold">2 – 4 Hours</span>
+            </div>
+            <button id="book-from-est" type="button" class="w-full py-2.5 rounded-xl bg-white text-blue-700 hover:bg-blue-50 font-semibold text-sm transition-colors shadow-sm" data-i18n="estBookBtn">
+              Book With This Estimate
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Repair & Job Tracker -->
+    <section id="tracker" class="py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight" data-i18n="trackerHeading">Track Repair or Operator Job</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1" data-i18n="trackerSub">Enter your ticket ID to check live progress.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="text-slate-500 dark:text-slate-400">Demo IDs:</span>
+            <button type="button" onclick="loadTicket('TC-1042')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/50 font-mono font-semibold transition-colors">TC-1042</button>
+            <button type="button" onclick="loadTicket('TC-1085')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/50 font-mono font-semibold transition-colors">TC-1085</button>
+            <button type="button" onclick="loadTicket('OP-2031')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/50 font-mono font-semibold transition-colors">OP-2031</button>
+          </div>
+        </div>
+
+        <form id="tracker-form" class="flex flex-col sm:flex-row gap-3 mb-6">
+          <input id="ticket-input" type="text" value="TC-1042" placeholder="Enter Ticket ID (e.g. TC-1042)" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-700 text-white text-sm font-semibold transition-colors">
+            Check Status
+          </button>
+        </form>
+
+        <div id="tracker-result" class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-5"></div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-12 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-center mb-8" data-i18n="faqHeading">Frequently Asked Questions</h2>
+      <div id="faq-list" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact -->
+  <footer id="contact" dir="ltr" class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800 text-left">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2 text-white font-bold text-lg">
+          <i data-lucide="cpu" class="w-5 h-5 text-blue-400"></i>
+          <span>Shehzad Computer Shop</span>
+        </div>
+        <p class="text-sm text-slate-400" data-i18n="footerDesc">
+          Trusted Computer Operator &amp; Repairing Center for students, offices, and home users. Fast turnaround and honest pricing.
+        </p>
+      </div>
+
+      <div class="space-y-2.5 text-sm">
+        <h3 class="text-white font-semibold mb-2" data-i18n="contactHeading">Visit or Call Us</h3>
+        <p dir="ltr" class="flex items-center gap-2"><i data-lucide="user" class="w-4 h-4 text-blue-400 shrink-0"></i> <span><span class="text-slate-400">Name:</span> <span class="text-white font-semibold">Ahsan Shehzad</span></span></p>
+        <p class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-blue-400 shrink-0"></i> Kamman Bhutta, Tehsil Sadiqabad, District Rahim Yar Khan</p>
+        <p class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-blue-400 shrink-0"></i> Mon – Sat: 9:00 AM – 9:00 PM</p>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <i data-lucide="phone" class="w-4 h-4 text-blue-400 shrink-0"></i>
+          <span dir="ltr" style="unicode-bidi: isolate;" class="font-mono inline-block">+923232360663</span>
+          <button id="copy-phone-btn" type="button" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700 transition-colors">
+            Copy
+          </button>
+          <a href="https://wa.me/923232360663" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-700 text-xs text-white font-semibold transition-colors">
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-white font-semibold text-sm" data-i18n="quickBookHeading">Need Urgent Help?</h3>
+        <p class="text-sm text-slate-400" data-i18n="quickBookSub">Book your laptop repair, Windows install, or typing job online and get an instant ticket ID.</p>
+        <button id="open-booking-footer" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span data-i18n="bookBtn">Book Service</span>
+        </button>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-slate-800 text-xs text-slate-500 flex flex-wrap justify-between gap-2">
+      <span>&copy; 2026 Shehzad Computer Shop — Computer Operator &amp; Repairing Center.</span>
+      <span>Kamman Bhutta, Sadiqabad, Rahim Yar Khan</span>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="font-bold text-lg" data-i18n="modalTitle">Book a Service / Request Quote</h3>
+        <button id="close-modal-btn" type="button" aria-label="Close Modal" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="booking-form" class="p-6 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="book-name" class="block text-xs font-semibold mb-1">Your Name *</label>
+            <input id="book-name" type="text" required placeholder="e.g. Ali Hassan" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label for="book-phone" class="block text-xs font-semibold mb-1">Phone / WhatsApp *</label>
+            <input id="book-phone" type="tel" required placeholder="0300-1234567" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+        <div>
+          <label for="book-service" class="block text-xs font-semibold mb-1">Select Service *</label>
+          <select id="book-service" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+        </div>
+        <div>
+          <label for="book-notes" class="block text-xs font-semibold mb-1">Issue / Work Details</label>
+          <textarea id="book-notes" rows="3" placeholder="Describe your PC issue, laptop model, or typing/operator requirements..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button id="cancel-modal-btn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm">Confirm Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SERVICES = [
+      { id: 'laptop-repair', cat: 'repair', icon: 'laptop', title: 'Laptop & PC Hardware Repair', price: 'From Rs. 1,000', desc: 'Motherboard faults, charging jack, hinge repair, keyboard/screen replacement & power issues.' },
+      { id: 'ssd-ram', cat: 'repair', icon: 'hard-drive', title: 'SSD & RAM Performance Upgrade', price: 'From Rs. 800', desc: 'Speed up slow laptops or desktops with NVMe/SATA SSD installation and RAM upgrades.' },
+      { id: 'cleaning', cat: 'repair', icon: 'fan', title: 'Cooling Fan & Thermal Service', price: 'Rs. 1,200', desc: 'Full internal dust cleaning and high-grade thermal paste replacement to stop overheating.' },
+      { id: 'typing', cat: 'operator', icon: 'file-text', title: 'English & Urdu Typing / Formatting', price: 'Rs. 150 / page', desc: 'Fast, accurate typing in MS Word & InPage with clean layout for theses, letters, and books.' },
+      { id: 'excel', cat: 'operator', icon: 'table', title: 'Excel Data Entry & Billing Sheets', price: 'From Rs. 1,000', desc: 'Automated formulas, stock registers, salary sheets, invoices, and PDF conversions.' },
+      { id: 'cv-forms', cat: 'operator', icon: 'user-check', title: 'CV / Resume & Online Applications', price: 'Rs. 500', desc: 'Modern ATS-friendly CVs, university admissions, PPSC/FPSC/NTS online job form submission.' },
+      { id: 'windows', cat: 'software', icon: 'monitor', title: 'Windows 10/11 & Drivers Setup', price: 'Rs. 800', desc: 'Fresh OS installation with all system drivers, MS Office, and essential daily software.' },
+      { id: 'recovery', cat: 'software', icon: 'database', title: 'Data Recovery & Virus Removal', price: 'From Rs. 1,500', desc: 'Recover deleted files from USB/HDD and clean malware without losing important data.' },
+      { id: 'printer', cat: 'software', icon: 'printer', title: 'Printer, Scanner & Wi-Fi Setup', price: 'Rs. 700', desc: 'Driver setup, network printer sharing, cartridge refilling guidance, and router config.' }
+    ];
+
+    const ESTIMATOR_TASKS = {
+      repair: [
+        { id: 'diag', label: 'Full Diagnostics & Cleaning / Thermal Paste', base: 1200, time: '2 – 3 Hours' },
+        { id: 'ssd', label: 'SSD / RAM Installation + OS Migration', base: 1500, time: '2 – 4 Hours' },
+        { id: 'screen', label: 'Laptop Screen / Keyboard Replacement (Labor)', base: 1800, time: 'Same Day' },
+        { id: 'board', label: 'Motherboard / Power IC Repair', base: 3000, time: '1 – 2 Days' }
+      ],
+      operator: [
+        { id: 'typing', label: 'Document Typing & Formatting (5–10 Pages)', base: 1000, time: '2 – 4 Hours' },
+        { id: 'cv', label: 'Professional CV / Resume + Cover Letter', base: 600, time: '1 – 2 Hours' },
+        { id: 'excel', label: 'Excel Data Entry / Formula Sheet', base: 1500, time: 'Same Day' },
+        { id: 'forms', label: 'Online Job / Admission Form + Scanning', base: 500, time: '30 – 60 Mins' }
+      ],
+      software: [
+        { id: 'win', label: 'Windows 10/11 + Office + Drivers', base: 800, time: '1 – 2 Hours' },
+        { id: 'virus', label: 'Deep Virus Cleanup & Optimization', base: 1000, time: '2 Hours' },
+        { id: 'recovery', label: 'Deleted Data Recovery (USB / Hard Drive)', base: 2000, time: '4 – 8 Hours' },
+        { id: 'net', label: 'Printer & Office Wi-Fi Network Setup', base: 1000, time: '1 – 2 Hours' }
+      ]
+    };
+
+    const TICKETS = {
+      'TC-1042': { id: 'TC-1042', customer: 'Bilal Ahmed', item: 'HP EliteBook 840 G5 — SSD Upgrade & Thermal Cleaning', step: 3, tech: 'Ahsan Shehzad', eta: 'Ready Today, 5:30 PM', notes: 'NVMe SSD installed, Windows 11 & drivers verified.' },
+      'TC-1085': { id: 'TC-1085', customer: 'Sana Tariq', item: 'Dell Inspiron 15 — Charging Port & Hinge Repair', step: 2, tech: 'Ahsan Shehzad', eta: 'Tomorrow, 2:00 PM', notes: 'New DC jack fitted. Hinge reinforcement in progress.' },
+      'OP-2031': { id: 'OP-2031', customer: 'Hamza Raza', item: '45-Page Urdu/English Thesis Formatting & Printing', step: 4, tech: 'Operator Desk', eta: 'Ready for Pickup', notes: 'Formatting and laser printouts completed.' }
+    };
+
+    const FAQS = [
+      { q: 'Is my personal data safe during Windows installation or repair?', a: 'Yes. We never open personal folders unnecessarily and always back up your Desktop/Documents before reinstalling Windows.' },
+      { q: 'Do you provide warranty on hardware repairs and parts?', a: 'Yes, we offer a 30-day service warranty on repairs and manufacturer warranty on new SSDs, RAM, and batteries.' },
+      { q: 'Can I send documents on WhatsApp for typing, CV making, or printing?', a: 'Absolutely. You can share your files on <span dir="ltr" style="unicode-bidi: isolate;" class="font-mono inline-block">+923232360663</span> and collect the formatted soft copy or printed pages.' },
+      { q: 'How much does a basic checkup cost?', a: 'Initial hardware diagnostics and cost estimation are completely free if you proceed with the repair.' }
+    ];
+
+    const I18N = {
+      en: {
+        brandSub: 'Operator & Repair Center', navServices: 'Services', navEstimator: 'Cost Estimator', navTracker: 'Track Status', navFaq: 'FAQ', navContact: 'Contact', bookBtn: 'Book Service',
+        heroBadge: 'Same-Day Repair & Certified Computer Operator', heroTitle: 'Complete Computer Repairing & Professional Operator Services',
+        heroDesc: 'From laptop motherboard fixes, SSD upgrades, and Windows installation to fast English/Urdu typing, Excel data entry, CV design, and online form submissions — all under one roof.',
+        heroCta1: 'Book Repair / Operator', heroCta2: 'Check Estimated Price', stat1: 'PCs & Laptops Fixed', stat2: 'Data Privacy', stat3: 'Service Warranty',
+        heroImgLabel: 'Free Initial Checkup', heroImgTitle: 'Proprietor: Ahsan Shehzad', trackChip: 'Track Ticket →',
+        pillar1Tag: 'Hardware & Chip-Level', pillar1Title: 'Computer & Laptop Repairing',
+        pillar1Desc: 'Motherboard troubleshooting, screen & keyboard replacement, SSD/RAM upgrades, thermal paste cleaning, power supply fixes, and printer maintenance.',
+        pillar1Btn: 'Explore Repair Services', pillar2Tag: 'Office & Digital Desk', pillar2Title: 'Computer Operator & Documentation',
+        pillar2Desc: 'Fast English & Urdu typing, MS Word formatting, Excel sheets & billing, CV/Resume making, online job/university form filling, scanning, and laser printing.',
+        pillar2Btn: 'Explore Operator Services', servicesHeading: 'Our Services & Starting Rates', servicesSub: 'Choose a category or search for any computer repair, software, or operator task.',
+        catAll: 'All Services', catRepair: 'Computer Repairing', catOperator: 'Computer Operator', catSoftware: 'Software & Networking',
+        estHeading: 'Instant Cost Estimator', estSub: 'Get a transparent price estimate before visiting or booking.',
+        estCatLabel: '1. Service Category', estTaskLabel: '2. Select Specific Work', estScaleLabel: '3. Device / Volume', estUrgent: 'Urgent Same-Day',
+        estResultTitle: 'Estimated Charges', estTimeLabel: 'Turnaround:', estBookBtn: 'Book With This Estimate',
+        trackerHeading: 'Track Repair or Operator Job', trackerSub: 'Enter your ticket ID to check live progress.', faqHeading: 'Frequently Asked Questions',
+        footerDesc: 'Trusted Computer Operator & Repairing Center for students, offices, and home users. Fast turnaround and honest pricing.',
+        contactHeading: 'Visit or Call Us', quickBookHeading: 'Need Urgent Help?',
+        quickBookSub: 'Book your laptop repair, Windows install, or typing job online and get an instant ticket ID.', modalTitle: 'Book a Service / Request Quote'
+      },
+      roman: {
+        brandSub: 'Computer Operator aur Repairing', navServices: 'Services', navEstimator: 'Kharcha Check', navTracker: 'Status Track', navFaq: 'Sawalat', navContact: 'Rabta', bookBtn: 'Service Book Karein',
+        heroBadge: 'Same-Day Repairing & Mahir Computer Operator', heroTitle: 'Computer Repairing aur Computer Operator ki Mukammal Services',
+        heroDesc: 'Laptop motherboard repair, SSD/RAM upgrade aur Windows installation se le kar English/Urdu typing, Excel data entry, CV aur online forms tak — sab aik hi jagah.',
+        heroCta1: 'Abhi Book Karein', heroCta2: 'Kharcha Maloom Karein', stat1: 'PCs & Laptops Repair', stat2: 'Data Bilkul Mehfooz', stat3: 'Service Warranty',
+        heroImgLabel: 'Muft Checkup', heroImgTitle: 'Proprietor: Ahsan Shehzad', trackChip: 'Ticket Track Karein →',
+        pillar1Tag: 'Hardware & Chip-Level', pillar1Title: 'Computer & Laptop Repairing',
+        pillar1Desc: 'Motherboard fault, screen aur keyboard tabdeeli, SSD/RAM upgrade, fan safai, power supply aur printer repairing.',
+        pillar1Btn: 'Repairing Services Dekhein', pillar2Tag: 'Office & Digital Desk', pillar2Title: 'Computer Operator & Documentation',
+        pillar2Desc: 'Tez English/Urdu typing, MS Word formatting, Excel sheets & billing, CV banana, online job/university forms, scanning aur printing.',
+        pillar2Btn: 'Operator Services Dekhein', servicesHeading: 'Hamari Services aur Rates', servicesSub: 'Category chunein ya apni zaroorat ke mutabiq service search karein.',
+        catAll: 'Tamam Services', catRepair: 'Computer Repairing', catOperator: 'Computer Operator', catSoftware: 'Software & Networking',
+        estHeading: 'Andazan Kharcha Calculator', estSub: 'Aane ya booking karne se pehle andazan rate check karein.',
+        estCatLabel: '1. Service ki Qism', estTaskLabel: '2. Kaam Chunein', estScaleLabel: '3. Device / Kaam ka Volume', estUrgent: 'Urgent (Aaj hi chahiye)',
+        estResultTitle: 'Andazan Kharcha', estTimeLabel: 'Waqt:', estBookBtn: 'Is Estimate par Book Karein',
+        trackerHeading: 'Apna Repair ya Typing Status Track Karein', trackerSub: 'Apna Ticket ID likh kar live status check karein.', faqHeading: 'Aksar Poochhe Jane Wale Sawalat',
+        footerDesc: 'Students, offices aur ghar ke istemal ke liye qabil-e-aitmad Computer Operator aur Repairing Center.',
+        contactHeading: 'Hamara Pata aur Rabta', quickBookHeading: 'Fori Madad Chahiye?',
+        quickBookSub: 'Online booking karein aur foran apna tracking ticket ID hasil karein.', modalTitle: 'Service Book Karein / Quote Lein'
+      }
+    };
+
+    let currentCategory = 'all';
+    let currentLang = 'en';
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 4000);
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('lang-toggle').textContent = lang === 'en' ? 'EN / Roman' : 'Roman / EN';
+    }
+
+    function renderServices() {
+      const query = document.getElementById('service-search').value.trim().toLowerCase();
+      const grid = document.getElementById('services-grid');
+      const empty = document.getElementById('services-empty');
+      const filtered = SERVICES.filter(s => (currentCategory === 'all' || s.cat === currentCategory) && (!query || s.title.toLowerCase().includes(query) || s.desc.toLowerCase().includes(query)));
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(s => `
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between hover:border-blue-500/60 hover:shadow-md transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${s.price}</span>
+            </div>
+            <h3 class="font-bold text-base mb-1.5">${s.title}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${s.desc}</p>
+          </div>
+          <button type="button" onclick="openBookingModal('${s.title.replace(/'/g, "\\'")}')" class="mt-5 w-full py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 text-sm font-semibold transition-colors">
+            Book This Service
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function filterByCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const active = btn.getAttribute('data-cat') === cat;
+        btn.className = active
+          ? 'cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white transition-colors'
+          : 'cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-colors';
+      });
+      renderServices();
+      document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function populateEstimatorTasks() {
+      const cat = document.getElementById('est-category').value;
+      document.getElementById('est-task').innerHTML = ESTIMATOR_TASKS[cat].map(t => `<option value="${t.id}">${t.label}</option>`).join('');
+      updateEstimate();
+    }
+
+    function updateEstimate() {
+      const cat = document.getElementById('est-category').value;
+      const taskId = document.getElementById('est-task').value;
+      const scale = parseFloat(document.getElementById('est-scale').value) || 1;
+      const urgent = document.getElementById('est-urgent').checked;
+      const task = ESTIMATOR_TASKS[cat].find(t => t.id === taskId) || ESTIMATOR_TASKS[cat][0];
+      const price = Math.round((task.base * scale * (urgent ? 1.3 : 1)) / 50) * 50;
+      document.getElementById('est-price').textContent = `Rs. ${price.toLocaleString()}`;
+      document.getElementById('est-time').textContent = urgent ? 'Express (1 – 3 Hours)' : task.time;
+    }
+
+    function renderTicket(ticketId) {
+      const id = ticketId.trim().toUpperCase();
+      const container = document.getElementById('tracker-result');
+      const ticket = TICKETS[id];
+      if (!ticket) {
+        container.innerHTML = `<div class="text-center py-4 space-y-1"><p class="font-semibold text-rose-600 dark:text-rose-400 text-sm">Ticket "${id}" not found.</p><p class="text-xs text-slate-500 dark:text-slate-400">Try demo IDs: TC-1042, TC-1085, OP-2031, or book a new service.</p></div>`;
+        return;
+      }
+      const steps = ['Received', 'In Progress', 'Quality Check', 'Ready'];
+      const pct = ((ticket.step - 1) / (steps.length - 1)) * 100;
+      container.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-blue-600 text-white">${ticket.id}</span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Customer: ${ticket.customer}</span>
+            </div>
+            <h3 class="font-bold text-base mt-2">${ticket.item}</h3>
+          </div>
+          <div class="text-right text-xs">
+            <p class="text-slate-500 dark:text-slate-400">Assigned To</p>
+            <p class="font-semibold">${ticket.tech}</p>
+          </div>
+        </div>
+        <div class="relative mb-6">
+          <div class="h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div class="h-full bg-emerald-500 transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+          <div class="grid grid-cols-4 gap-2 mt-2 text-xs">
+            ${steps.map((label, idx) => `<div class="font-semibold ${idx + 1 <= ticket.step ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'} ${idx === 3 ? 'text-right' : idx > 0 ? 'text-center' : ''}">${label}</div>`).join('')}
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-slate-700 text-xs">
+          <p class="text-slate-600 dark:text-slate-300"><span class="font-semibold">Update:</span> ${ticket.notes}</p>
+          <span class="font-semibold text-blue-600 dark:text-blue-400">${ticket.eta}</span>
+        </div>
+      `;
+    }
+
+    function loadTicket(id) {
+      document.getElementById('ticket-input').value = id;
+      renderTicket(id);
+    }
+
+    function renderFaqs() {
+      document.getElementById('faq-list').innerHTML = FAQS.map((item, i) => `
+        <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <button type="button" onclick="toggleFaq(${i})" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+            <span>${item.q}</span>
+            <i id="faq-icon-${i}" data-lucide="chevron-down" class="w-4 h-4 shrink-0 transition-transform"></i>
+          </button>
+          <div id="faq-ans-${i}" class="hidden px-5 pb-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${item.a}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(index) {
+      const ans = document.getElementById(`faq-ans-${index}`);
+      const icon = document.getElementById(`faq-icon-${index}`);
+      const isHidden = ans.classList.contains('hidden');
+      ans.classList.toggle('hidden', !isHidden);
+      icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function populateBookingServices() {
+      document.getElementById('book-service').innerHTML = SERVICES.map(s => `<option value="${s.title}">${s.title} (${s.price})</option>`).join('') +
+        `<option value="Custom Repair / Operator Request">Custom Repair / Operator Request</option>`;
+    }
+
+    function openBookingModal(preselectTitle, prefillNotes) {
+      const modal = document.getElementById('booking-modal');
+      if (preselectTitle) {
+        const select = document.getElementById('book-service');
+        if (Array.from(select.options).some(o => o.value === preselectTitle)) select.value = preselectTitle;
+      }
+      if (prefillNotes) document.getElementById('book-notes').value = prefillNotes;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try { if (localStorage.getItem('techcare_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+      renderServices();
+      populateEstimatorTasks();
+      renderTicket('TC-1042');
+      renderFaqs();
+      populateBookingServices();
+      lucide.createIcons();
+
+      document.querySelectorAll('.cat-btn').forEach(btn => btn.addEventListener('click', () => filterByCategory(btn.getAttribute('data-cat'))));
+      document.getElementById('service-search').addEventListener('input', renderServices);
+      document.getElementById('est-category').addEventListener('change', populateEstimatorTasks);
+      document.getElementById('est-task').addEventListener('change', updateEstimate);
+      document.getElementById('est-scale').addEventListener('change', updateEstimate);
+      document.getElementById('est-urgent').addEventListener('change', updateEstimate);
+      document.getElementById('book-from-est').addEventListener('click', () => {
+        openBookingModal('Custom Repair / Operator Request', `Estimated Request: ${document.getElementById('est-task').selectedOptions[0].textContent} (${document.getElementById('est-price').textContent})`);
+      });
+      document.getElementById('tracker-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderTicket(document.getElementById('ticket-input').value);
+      });
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        document.getElementById('theme-icon').setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+        lucide.createIcons();
+        try { localStorage.setItem('techcare_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+      document.getElementById('lang-toggle').addEventListener('click', () => applyLanguage(currentLang === 'en' ? 'roman' : 'en'));
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(link => link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden')));
+      ['open-booking-nav', 'open-booking-hero', 'open-booking-mobile', 'open-booking-footer'].forEach(id => {
+        document.getElementById(id).addEventListener('click', () => {
+          document.getElementById('mobile-menu').classList.add('hidden');
+          openBookingModal();
+        });
+      });
+      document.getElementById('close-modal-btn').addEventListener('click', closeBookingModal);
+      document.getElementById('cancel-modal-btn').addEventListener('click', closeBookingModal);
+      document.getElementById('booking-modal').addEventListener('click', (e) => { if (e.target.id === 'booking-modal') closeBookingModal(); });
+      document.getElementById('booking-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('book-name').value.trim();
+        const service = document.getElementById('book-service').value;
+        const notes = document.getElementById('book-notes').value.trim() || 'Booking received online.';
+        const newId = 'TC-' + Math.floor(1100 + Math.random() * 899);
+        TICKETS[newId] = { id: newId, customer: name, item: service, step: 1, tech: 'Ahsan Shehzad', eta: 'Pending Drop-off / File', notes };
+        closeBookingModal();
+        e.target.reset();
+        loadTicket(newId);
+        showToast(`Booking confirmed! Your Ticket ID is ${newId} (loaded in Tracker).`);
+      });
+      document.getElementById('copy-phone-btn').addEventListener('click', () => {
+        const phone = '+923232360663';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(phone).then(() => showToast('Phone number copied: ' + phone)).catch(() => fallbackCopy(phone));
+        } else {
+          fallbackCopy(phone);
+        }
+      });
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Phone number copied: ' + text); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+</body>
+</html>
